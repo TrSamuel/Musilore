@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import '../../../common/widgets/custom_text.dart';
+import '../../../common/notifiers/current_song_notifier.dart';
+import '../../../common/widgets/mini_player.dart';
+import '../../../common/widgets/song_list_item.dart';
 import '../../../core/extensions/navigatorx.dart';
-import '../../../core/theme/app_colors.dart';
+import '../nowplay/nowplay_page.dart';
+import 'widgets/favorites_app_bar.dart';
 
 class FavoritesPage extends StatelessWidget {
   const FavoritesPage({super.key});
@@ -11,27 +13,36 @@ class FavoritesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: CustomText(
-          'Favorites',
-          AppColors.title,
+      appBar: const FavoritesAppBar(),
 
-          fontFamily: GoogleFonts.montserrat,
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+      body: SafeArea(
+        child: ListView.builder(
+          padding: const EdgeInsets.all(16),
 
-          onPressed: context.back,
+          itemCount: 34,
+          itemBuilder: (context, index) => SongListItem(
+            index: index,
+            onTap: (songTitle) {
+              currentSongTitle.value = songTitle;
+              context.goto(NowPlayPage(songTitle: songTitle));
+            },
+          ),
         ),
       ),
 
-      body: const Center(
-        child: CustomText(
-          'Favorites',
-          AppColors.title,
+      bottomNavigationBar: ValueListenableBuilder<String?>(
+        valueListenable: currentSongTitle,
+        builder: (context, songTitle, child) {
+          if (songTitle == null) {
+            return const SizedBox.shrink();
+          }
 
-          fontFamily: GoogleFonts.poppins,
-        ),
+          return MiniPlayer(
+            songTitle: songTitle,
+            onTap: () => context.goto(NowPlayPage(songTitle: songTitle)),
+            onClose: () => currentSongTitle.value = null,
+          );
+        },
       ),
     );
   }

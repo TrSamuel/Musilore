@@ -1,9 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import '../../../common/widgets/custom_text.dart';
-import '../../../core/extensions/navigatorx.dart';
-import '../../../core/theme/app_colors.dart';
+import 'widgets/playlists_page/playlists_app_bar.dart';
+import 'widgets/playlists_page/playlist_list_item.dart';
 
 class PlaylistsPage extends StatelessWidget {
   const PlaylistsPage({super.key});
@@ -11,26 +9,14 @@ class PlaylistsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: CustomText(
-          'Playlists',
-          AppColors.title,
+      appBar: const PlaylistsAppBar(),
 
-          fontFamily: GoogleFonts.montserrat,
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+      body: SafeArea(
+        child: ListView.builder(
+          padding: const EdgeInsets.all(16),
 
-          onPressed: context.back,
-        ),
-      ),
-
-      body: const Center(
-        child: CustomText(
-          'Playlists',
-          AppColors.title,
-
-          fontFamily: GoogleFonts.poppins,
+          itemCount: 10,
+          itemBuilder: (context, index) => PlaylistListItem(index: index),
         ),
       ),
     );

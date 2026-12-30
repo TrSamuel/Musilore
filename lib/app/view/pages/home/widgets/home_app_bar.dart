@@ -33,7 +33,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         PopupMenuButton<String>(
           icon: const Icon(Icons.more_vert),
           color: AppColors.tile,
-          style: IconButton.styleFrom(foregroundColor: Colors.white),
+          style: IconButton.styleFrom(foregroundColor: AppColors.white),
           onSelected: (value) {
             if (value == 'Favorites') {
               context.goto(const FavoritesPage());
@@ -49,7 +49,6 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
           itemBuilder: (context) => [
             _menuItem('Favorites'),
             _menuItem('Playlists'),
-            _menuItem('Settings'),
             _menuItem('About'),
             const PopupMenuDivider(),
             _menuItem('Privacy Policy'),
@@ -65,7 +64,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       value: label,
       child: CustomText(
         label,
-        Colors.white,
+        AppColors.white,
         fontFamily: GoogleFonts.poppins,
         fontSize: AppFontSizes.medium,
         fontWeight: FontWeight.w600,
